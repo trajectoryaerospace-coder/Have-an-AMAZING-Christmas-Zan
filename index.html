@@ -97,8 +97,8 @@
     /* Real full moon photograph blended into the night sky */
     #real-moon {
       position: absolute;
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 9999px;
       object-fit: cover;
       pointer-events: none;
@@ -384,39 +384,8 @@
     </section>
 
     <!-- Toast Notification -->
-    <div id="toast" class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-20 z-50 px-4 py-2 rounded-full bg-slate-950/92 text-white text-xs font-medium shadow-xl border border-white/15 opacity-0 transition-opacity duration-300 text-center max-w-[88vw]">
+    <div id="toast" class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-8 z-50 px-4 py-2 rounded-full bg-slate-950/92 text-white text-xs font-medium shadow-xl border border-white/15 opacity-0 transition-opacity duration-300 text-center max-w-[88vw]">
       Locked!
-    </div>
-
-    <!-- Collapsible Test Controls Panel -->
-    <div class="absolute bottom-2 left-0 right-0 z-40 px-3 flex flex-col items-center" style="padding-bottom: var(--safe-bottom);">
-      <button
-        id="toggle-controls-btn"
-        class="px-3.5 py-1.5 rounded-full glass-card text-[11px] font-semibold text-white/95 flex items-center gap-1.5 shadow-lg border border-white/25"
-      >
-        <span>🛠️</span>
-        <span>Test Controls</span>
-        <span id="speed-pill" class="px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-200 text-[10px]">1x</span>
-      </button>
-
-      <div id="controls-drawer" class="hidden w-full mt-2 rounded-2xl glass-card bg-slate-950/92 border border-white/20 p-3 shadow-2xl">
-        <div class="flex items-center justify-between text-[11px] text-white/85 mb-2">
-          <span id="sim-time-display" class="font-mono text-amber-200 text-[10px]">Dec 25, 2026 00:00:00</span>
-          <button id="reset-real-time-btn" class="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 font-semibold text-[10px]">
-            Real Time
-          </button>
-        </div>
-
-        <div class="flex items-center gap-1.5 mb-2">
-          <span class="text-[10px] uppercase tracking-wider text-white/60 mr-1">Speed:</span>
-          <button data-speed="1" class="speed-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-amber-400 text-slate-950">1x</button>
-          <button data-speed="10" class="speed-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-white/10 text-white">10x</button>
-          <button data-speed="100" class="speed-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-white/10 text-white">100x</button>
-        </div>
-
-        <p class="text-[10px] uppercase tracking-wider text-white/60 mb-1.5">Jump to UAE Time:</p>
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="jump-buttons-row"></div>
-      </div>
     </div>
 
     <!-- Midnight Pop-Up Modal (Does NOT auto-dismiss; closes only with '×') -->
@@ -445,8 +414,8 @@
         <div id="modal-emoji" class="text-5xl mb-2">🎁</div>
         <h2 id="modal-title" class="font-festive text-4xl text-amber-200 mb-1">Gift #1</h2>
         <p id="modal-time" class="text-[11px] uppercase tracking-widest text-emerald-300 mb-4">Unlocked at 12:00 AM UAE</p>
-        <div class="rounded-2xl bg-white/10 border border-white/10 p-4 mb-5">
-          <p id="modal-message" class="text-sm text-white/95 leading-relaxed">Message placeholder...</p>
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-4 mb-5 max-h-[45dvh] overflow-y-auto no-scrollbar">
+          <p id="modal-message" class="text-sm text-white/95 leading-relaxed whitespace-pre-line">Message placeholder...</p>
         </div>
         <button id="close-modal-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 font-bold text-sm shadow-lg active:scale-95 transition">
           Close &amp; Keep Under Tree
@@ -457,13 +426,13 @@
 
   <script>
     /*************************************************************************
-     * 1) EDITABLE GIFT MESSAGES FOR ZANIEKE
+     * 1) GIFT MESSAGES FOR ZANIEKE
      *************************************************************************/
     const GIFT_MESSAGES = {
-      1: "Message for Gift #1 — write your Christmas midnight note for Zanieke here later! ❤️🎄",
-      2: "Message for Gift #2 — write your 3:00 AM note for Zanieke here later! 🌙✨",
-      3: "Message for Gift #3 — write your 12:00 PM note for Zanieke here later! ☀️🎁",
-      4: "Message for Gift #4 — write your 2:00 PM note for Zanieke here later! 💝",
+      1: "MEERY CHRISTMASSS MYY CUTIEIE ZANNYY BABYYY I LOVEEE YOUUU SMSMSMSMSM I HOEPE YOU HAVE SUCH AN AMAZINGNG CHRISTMAS BABY IM UR PRESENT HEHEHEHEH AND UHMMM YESSSS I HOEPE ITS SO AMAIZNGG BABYYY\n\nI CANT WAIT TO CALLL YOUUU AND TALKK TOO UU ALWAYSSS AND HAVEE SMM FUNN TODAYY STAY HAPPY BABYYY HO HO HOOO",
+      2: "AYYYYYY MORNKNGNG ITS TJME FOR THE AMPPPP UR AMPS SOOO PRETTYYY BROO I LOVEE ITT SMMM ANDD JM SOO GLAD IT WORKS GREATTT I ACTUALLY CANT WAIT TO HEARR U PLAY WITH IT ANDD PLAY SMM AND EXPERIEMTN WITN ALL\nTHE MILLIONS OF KNOBS HELEPEMEM ENJOYYY THE AMP BABYYYYYY",
+      3: "NOWWW ITS TRUELY CHRISTMASS DAYY INNIT\n\nMY BABYY I HOEPE UR HAVING AN AMAIZNGNG TJME SO FARRR ANDD UR CHRISMTAS IS GLING GREEATTT I LOVOEOE BOW MUCH U LOVE CHRISMTASS BABYYY I HOPE U LIKE UR 212 SEXY THINGGG CUZ U SEXY ASF",
+      4: "LIKE HALF WAYYY JNNN I HOEPE UR LOCKNG UR SEWINGNG MACHJNENE AND U CAN MAKE AND DOO GREATTT STUFFF WITH IT ULL BE SO AMAIZNGNG IKKK IT I HOPEE WE’RE HAVINGNG SMMMM FUNNN BABBYYYYYY I LOVEEE YOUUU SMSMSMSM",
       5: "Message for Gift #5 — write your 6:00 PM note for Zanieke here later! 🌅💛",
       6: "Message for Gift #6 — write your 4:00 PM note for Zanieke here later! 🧸🎀",
       7: "Message for Gift #7 — write your 10:00 PM note for Zanieke here later! ⭐💤",
@@ -485,7 +454,6 @@
       { id: 8, label: "12:00 AM", dateLabel: "Dec 26", unlockISO: "2026-12-26T00:00:00+04:00" }
     ].map(g => ({ ...g, unlockMs: Date.parse(g.unlockISO) }));
 
-    // Visual styling for each of the 8 gifts under the tree & in the HUD previews
     const GIFT_VISUALS = {
       1: { xPct: 24, yPct: 79.0, w: 66, h: 64, z: 2, front: "#991b1b", side: "#7f1d1d", top: "#dc2626", ribbon: "#fde047", ribbonDark: "#ca8a04" },
       2: { xPct: 39, yPct: 77.6, w: 62, h: 60, z: 1, front: "#1e3a8a", side: "#172554", top: "#2563eb", ribbon: "#f8fafc", ribbonDark: "#cbd5e1" },
@@ -596,47 +564,14 @@
     });
 
     /*************************************************************************
-     * 4) TIME, SIMULATION & NON-AUTO-DISMISSING MIDNIGHT POP-UP
+     * 4) REAL TIME, COUNTDOWN & NON-AUTO-DISMISSING MIDNIGHT POP-UP
      *************************************************************************/
-    let speedMultiplier = 1;
-    let simAnchorMs = Date.now();
-    let realAnchorMs = Date.now();
-    let lastSimMs = simAnchorMs;
+    let lastRealMs = Date.now();
     let midnightModalShown = false;
     const openedGifts = new Set();
 
     function getCurrentSimMs() {
-      return simAnchorMs + (Date.now() - realAnchorMs) * speedMultiplier;
-    }
-
-    function setSpeed(newSpeed) {
-      simAnchorMs = getCurrentSimMs();
-      realAnchorMs = Date.now();
-      speedMultiplier = newSpeed;
-      document.getElementById("speed-pill").textContent = `${newSpeed}x`;
-      document.querySelectorAll(".speed-btn").forEach(btn => {
-        const active = Number(btn.dataset.speed) === newSpeed;
-        btn.className = `speed-btn flex-1 py-1 rounded-lg text-[11px] font-semibold ${
-          active ? "bg-amber-400 text-slate-950" : "bg-white/10 text-white"
-        }`;
-      });
-    }
-
-    function jumpToISO(iso) {
-      const target = Date.parse(iso);
-      simAnchorMs = target;
-      realAnchorMs = Date.now();
-      lastSimMs = target - 1000;
-      if (target < MIDNIGHT_UAE_MS) midnightModalShown = false;
-      updateApp();
-    }
-
-    function resetToRealTime() {
-      simAnchorMs = Date.now();
-      realAnchorMs = Date.now();
-      lastSimMs = simAnchorMs;
-      setSpeed(1);
-      updateApp();
+      return Date.now();
     }
 
     function getUAEParts(ms) {
@@ -678,7 +613,7 @@
     }
 
     /*************************************************************************
-     * 5) DYNAMIC UAE DAYLIGHT CYCLE + ORBITAL FULL MOON PHOTO WITH FALLBACK
+     * 5) DYNAMIC UAE DAYLIGHT CYCLE + LOWERED ORBITAL FULL MOON PHOTO
      *************************************************************************/
     const appFrame = document.getElementById("app-frame");
     const starsLayer = document.getElementById("stars-layer");
@@ -697,8 +632,8 @@
       let starOpacity = 0;
       let label = "";
       let showSun = false;
-      let sun = { left: "72%", top: "14%", bg: "", shadow: "" };
-      let moon = { opacity: 0, left: "76%", top: "14%" };
+      let sun = { left: "72%", top: "24%", bg: "", shadow: "" };
+      let moon = { opacity: 0, left: "82%", top: "24%" };
 
       if (h < 5) {
         gradient = "linear-gradient(180deg, #040714 0%, #0d1636 56%, #162248 100%)";
@@ -707,8 +642,8 @@
         const arc = h / 5;
         moon = {
           opacity: 0.96,
-          left: `${24 + arc * 46}%`,
-          top: `${16 - Math.sin(arc * Math.PI) * 5}%`
+          left: `${82 - arc * 12}%`,
+          top: `${24 + Math.sin(arc * Math.PI) * 3}%`
         };
       } else if (h < 7) {
         const t = (h - 5) / 2;
@@ -718,14 +653,14 @@
         showSun = true;
         sun = {
           left: `${18 + t * 14}%`,
-          top: `${38 - t * 14}%`,
+          top: `${42 - t * 12}%`,
           bg: "radial-gradient(circle, #fef08a, #fb923c)",
           shadow: "0 0 46px rgba(251,146,60,0.8)"
         };
         moon = {
           opacity: Math.max(0, (1 - t * 1.4) * 0.7),
-          left: "76%",
-          top: "14%"
+          left: "82%",
+          top: "24%"
         };
       } else if (h < 11) {
         const t = (h - 7) / 4;
@@ -735,7 +670,7 @@
         showSun = true;
         sun = {
           left: `${32 + t * 20}%`,
-          top: `${24 - t * 10}%`,
+          top: `${30 - t * 8}%`,
           bg: "radial-gradient(circle, #fffbeb, #fde047)",
           shadow: "0 0 42px rgba(253,224,71,0.75)"
         };
@@ -747,7 +682,7 @@
         showSun = true;
         sun = {
           left: `${52 + t * 22}%`,
-          top: `${14 + t * 10}%`,
+          top: `${22 + t * 8}%`,
           bg: "radial-gradient(circle, #ffffff, #fef08a)",
           shadow: "0 0 48px rgba(254,240,138,0.85)"
         };
@@ -759,14 +694,14 @@
         showSun = true;
         sun = {
           left: `${74 + t * 8}%`,
-          top: `${24 + t * 18}%`,
+          top: `${30 + t * 14}%`,
           bg: "radial-gradient(circle, #fef08a, #f97316)",
           shadow: "0 0 50px rgba(249,115,22,0.88)"
         };
         moon = {
           opacity: Math.min(0.85, t * 0.9),
-          left: "24%",
-          top: "15%"
+          left: "82%",
+          top: "24%"
         };
       } else {
         const t = (h - 18.5) / 5.5;
@@ -775,8 +710,8 @@
         label = "✨ Winter Evening";
         moon = {
           opacity: 0.96,
-          left: `${78 - t * 48}%`,
-          top: `${15 - Math.sin(t * Math.PI) * 4}%`
+          left: `${84 - t * 12}%`,
+          top: `${24 + Math.sin(t * Math.PI) * 3}%`
         };
       }
 
@@ -938,7 +873,6 @@
       }
     }
 
-    // Strictly 5-Pointed Faceted Gold Star Topper
     function drawStarTopper(ctx, x, y, timeSec) {
       const pulse = 1 + Math.sin(timeSec * 2.4) * 0.06;
       const outerR = 20;
@@ -986,7 +920,6 @@
       ctx.restore();
     }
 
-    // Textured Drifting Snow
     function drawTexturedSnow(ctx, data, timeSec) {
       const { w, h, cx, groundY, maxHalfW, snowSpeckles } = data;
 
@@ -1251,7 +1184,6 @@
     const countdownTimer = document.getElementById("countdown-timer");
     const countdownTargetLabel = document.getElementById("countdown-target-label");
     const uaeClockPill = document.getElementById("uae-clock-pill");
-    const simTimeDisplay = document.getElementById("sim-time-display");
     let lastStateKey = "";
 
     function updateApp() {
@@ -1260,15 +1192,12 @@
         const parts = getUAEParts(nowMs);
         uaeClockPill.textContent = `UAE ${formatClock12(parts)}`;
 
-        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        simTimeDisplay.textContent = `${months[parts.month]} ${parts.day}, ${parts.year} ${String(parts.hour).padStart(2, "0")}:${String(parts.minute).padStart(2, "0")}:${String(parts.second).padStart(2, "0")}`;
-
         updateDaylightCycle(parts);
 
-        if (lastSimMs < MIDNIGHT_UAE_MS && nowMs >= MIDNIGHT_UAE_MS) {
+        if (lastRealMs < MIDNIGHT_UAE_MS && nowMs >= MIDNIGHT_UAE_MS) {
           showMidnightPopup();
         }
-        lastSimMs = nowMs;
+        lastRealMs = nowMs;
 
         const nextGift = GIFTS_SCHEDULE.find(g => nowMs < g.unlockMs);
         const openableGift = GIFTS_SCHEDULE.find(g => nowMs >= g.unlockMs && !openedGifts.has(g.id));
@@ -1294,7 +1223,7 @@
     }
 
     /*************************************************************************
-     * 9) MODALS, TOAST, CONFETTI, ENVIRONMENT & TEST CONTROLS
+     * 9) MODALS, TOAST, CONFETTI & ENVIRONMENT
      *************************************************************************/
     const giftModal = document.getElementById("gift-modal");
     function openGiftModal(gift) {
@@ -1399,38 +1328,6 @@
       }
     }
 
-    function initTestControls() {
-      const toggleBtn = document.getElementById("toggle-controls-btn");
-      const drawer = document.getElementById("controls-drawer");
-      toggleBtn.addEventListener("click", () => drawer.classList.toggle("hidden"));
-      document.getElementById("reset-real-time-btn").addEventListener("click", resetToRealTime);
-      document.querySelectorAll(".speed-btn").forEach(btn => {
-        btn.addEventListener("click", () => setSpeed(Number(btn.dataset.speed)));
-      });
-
-      const jumps = [
-        { label: "Dec 24 11:59:55 PM", iso: "2026-12-24T23:59:55+04:00" },
-        { label: "12:00 AM (#1)", iso: "2026-12-25T00:00:00+04:00" },
-        { label: "3:00 AM (#2)", iso: "2026-12-25T03:00:00+04:00" },
-        { label: "Sunrise 6:00 AM", iso: "2026-12-25T06:00:00+04:00" },
-        { label: "12:00 PM (#3)", iso: "2026-12-25T12:00:00+04:00" },
-        { label: "2:00 PM (#4)", iso: "2026-12-25T14:00:00+04:00" },
-        { label: "4:00 PM (#6)", iso: "2026-12-25T16:00:00+04:00" },
-        { label: "Sunset 5:30 PM", iso: "2026-12-25T17:30:00+04:00" },
-        { label: "6:00 PM (#5)", iso: "2026-12-25T18:00:00+04:00" },
-        { label: "10:00 PM (#7)", iso: "2026-12-25T22:00:00+04:00" },
-        { label: "Dec 26 12 AM (#8)", iso: "2026-12-26T00:00:00+04:00" }
-      ];
-      const row = document.getElementById("jump-buttons-row");
-      jumps.forEach(j => {
-        const b = document.createElement("button");
-        b.className = "shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-medium text-white border border-white/15";
-        b.textContent = j.label;
-        b.addEventListener("click", () => jumpToISO(j.iso));
-        row.appendChild(b);
-      });
-    }
-
     function initIntro() {
       const intro = document.getElementById("intro-screen");
       const bar = document.getElementById("intro-bar");
@@ -1454,7 +1351,6 @@
     window.addEventListener("resize", resizeTreeCanvas);
     window.addEventListener("load", () => {
       initEnvironment();
-      initTestControls();
       initIntro();
       resizeTreeCanvas();
       updateApp();
